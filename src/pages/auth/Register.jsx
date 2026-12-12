@@ -10,6 +10,7 @@ export default function Register() {
   const [error, setError] = useState(null)
   const [showPass, setShowPass] = useState(false)
   const [rizaAccepted, setRizaAccepted] = useState(false)
+  const [aydinlatmaOkundu, setAydinlatmaOkundu] = useState(false)
   const [kvkkModalOpen, setKvkkModalOpen] = useState(false)
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', password: '' })
 
@@ -25,6 +26,11 @@ export default function Register() {
 
     if (form.phone.length !== 10) {
       setError('Geçerli bir telefon numarası girin. (10 hane)')
+      return
+    }
+
+    if (!aydinlatmaOkundu) {
+      setError('Devam etmek için KVKK Aydınlatma Metni\'ni okuduğunuzu işaretleyin.')
       return
     }
 
@@ -124,18 +130,26 @@ export default function Register() {
               </div>
             </div>
 
-            {/* KVKK Aydınlatma bildirimi (onay gerektirmez) */}
-            <p className="text-xs text-gray-600 leading-snug pt-1">
-              Kişisel verileriniz{' '}
-              <button
-                type="button"
-                onClick={(e) => { e.preventDefault(); setKvkkModalOpen(true) }}
-                className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
-              >
-                KVKK Aydınlatma Metni
-              </button>
-              {' '}kapsamında işlenir.
-            </p>
+            {/* KVKK Aydınlatma: okudum ve anladım (onay/kabul değil, bilgilendirme kaydı) */}
+            <div className="flex items-start gap-2.5 pt-1">
+              <input
+                id="aydinlatma-check"
+                type="checkbox"
+                checked={aydinlatmaOkundu}
+                onChange={e => setAydinlatmaOkundu(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded text-blue-600 border-gray-300 focus:ring-blue-500 cursor-pointer accent-blue-600 flex-shrink-0"
+              />
+              <label htmlFor="aydinlatma-check" className="text-xs text-gray-600 leading-snug cursor-pointer select-none">
+                <button
+                  type="button"
+                  onClick={(e) => { e.preventDefault(); setKvkkModalOpen(true) }}
+                  className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
+                >
+                  KVKK Aydınlatma Metni
+                </button>
+                'ni okudum ve anladım.
+              </label>
+            </div>
 
             {/* Yurt dışı aktarım için açık rıza (isteğe bağlı, ayrı kutu) */}
             <div className="flex items-start gap-2.5">
