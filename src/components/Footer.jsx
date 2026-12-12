@@ -163,7 +163,10 @@ export default function Footer() {
         {/* Alt çizgi */}
         <div className="border-t border-white/5 py-5 px-6">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <p className="text-xs text-slate-500">© {new Date().getFullYear()} ESF Yapı İnşaat. Tüm hakları saklıdır.</p>
+            <div>
+              <p className="text-xs text-slate-500">© {new Date().getFullYear()} ESF Yapı İnşaat. Tüm hakları saklıdır.</p>
+              <p className="text-[11px] text-slate-600 mt-1">Bu web sitesinin sahibi ve 6698 sayılı KVKK kapsamında veri sorumlusu ESF Yapı ve İnşaat Malzemeleri'dir.</p>
+            </div>
             <div className="flex items-center gap-4 text-xs text-slate-400">
               <button onClick={() => openKvkk('kvkk')} className="hover:text-white transition">KVKK Aydınlatma</button>
               <span>·</span>

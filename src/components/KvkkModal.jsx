@@ -104,6 +104,12 @@ export default function KvkkModal({ isOpen, onClose, defaultTab = 'kvkk' }) {
                 <p className="text-xs text-slate-600 leading-normal">
                   ESF Yapı olarak kişisel verilerinizi reklam, pazarlama, veri ticareti gibi amaçlarla <strong>üçüncü şahıslara veya kurumlara kesinlikle satmaz ve devretmeyiz.</strong> Verileriniz yalnızca yasal bir zorunluluk bulunması durumunda yetkili kamu kurum ve kuruluşları (mahkemeler, kolluk kuvvetleri, vergi daireleri) ile yasal mevzuat sınırları dahilinde paylaşılabilir.
                 </p>
+                <p className="text-xs text-slate-600 leading-normal mt-1.5">
+                  Web sitemizin çalışabilmesi için verileriniz, hizmet aldığımız barındırma ve veritabanı sağlayıcılarının (Supabase Inc. ve Vercel Inc.) yurt dışındaki sunucularında saklanır. Bu aktarım KVKK m. 9 kapsamında gerçekleştirilir.
+                </p>
+                <p className="text-xs text-slate-600 leading-normal mt-1.5">
+                  <strong>Saklama süresi:</strong> Üyelik verileriniz hesabınız açık kaldığı sürece saklanır; hesabınız kapatıldığında en geç 6 ay içinde silinir. Fatura ve sipariş kayıtları yasal yükümlülükler gereği 10 yıl saklanır.
+                </p>
               </div>
 
               <div>
@@ -120,7 +126,7 @@ export default function KvkkModal({ isOpen, onClose, defaultTab = 'kvkk' }) {
                   <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme haklarına sahipsiniz.</li>
                 </ul>
                 <p className="text-xs text-slate-600 mt-2">
-                  Taleplerinizi <strong>esfyapi@hotmail.com</strong> e-posta adresimize yazılı olarak veya bizzat mağazamıza başvurarak iletebilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+                  Taleplerinizi <strong>esfyapi@hotmail.com</strong> e-posta adresimize yazılı olarak veya bizzat mağazamıza başvurarak iletebilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Başvurunuz reddedilir veya yanıtsız kalırsa Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
                 </p>
               </div>
             </div>

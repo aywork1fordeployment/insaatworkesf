@@ -119,6 +119,12 @@ export default function Legal() {
                 <p>
                   Verileriniz yalnızca kanunen yetkili kamu kurum ve kuruluşları (adli makamlar, emniyet, vergi daireleri) tarafından usulüne uygun talep edilmesi halinde yasal sınırlar çerçevesinde paylaşılabilir.
                 </p>
+                <p>
+                  Web sitemizin çalışabilmesi için verileriniz, hizmet aldığımız barındırma ve veritabanı sağlayıcılarının (Supabase Inc. ve Vercel Inc.) yurt dışındaki sunucularında saklanır. Bu aktarım KVKK m. 9 kapsamında gerçekleştirilir.
+                </p>
+                <p>
+                  <strong>Saklama süresi:</strong> Üyelik verileriniz hesabınız açık kaldığı sürece saklanır; hesabınız kapatıldığında en geç 6 ay içinde silinir. Fatura ve sipariş kayıtları Vergi Usul Kanunu ve Türk Ticaret Kanunu gereği 10 yıl saklanır.
+                </p>
               </section>
 
               <section className="space-y-2">
@@ -135,7 +141,7 @@ export default function Legal() {
                   <li>Kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</li>
                 </ul>
                 <p className="mt-3">
-                  Bu haklarınızı kullanmak için <strong>esfyapi@hotmail.com</strong> e-posta adresimize yazabilir veya doğrudan Aziziye/Erzurum'daki mağazamıza başvurabilirsiniz.
+                  Bu haklarınızı kullanmak için <strong>esfyapi@hotmail.com</strong> e-posta adresimize yazabilir veya doğrudan Aziziye/Erzurum'daki mağazamıza başvurabilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz yanıtlanır. Başvurunuz reddedilir veya yanıtsız kalırsa Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
                 </p>
               </section>
             </>

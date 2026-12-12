@@ -9,7 +9,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [showPass, setShowPass] = useState(false)
-  const [kvkkAccepted, setKvkkAccepted] = useState(false)
+  const [rizaAccepted, setRizaAccepted] = useState(false)
   const [kvkkModalOpen, setKvkkModalOpen] = useState(false)
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', password: '' })
 
@@ -28,18 +28,19 @@ export default function Register() {
       return
     }
 
-    if (!kvkkAccepted) {
-      setError('Lütfen devam etmek için KVKK Aydınlatma Metni\'ni okuyup onaylayın.')
-      return
-    }
-
     setLoading(true)
     const fullPhone = '+90' + form.phone
 
     const { error: signUpError } = await supabase.auth.signUp({
       email: form.email,
       password: form.password,
-      options: { data: { full_name: form.fullName, phone_number: fullPhone } }
+      options: { data: {
+        full_name: form.fullName,
+        phone_number: fullPhone,
+        kvkk_aydinlatma_gosterildi_at: new Date().toISOString(),
+        yurtdisi_riza: rizaAccepted,
+        yurtdisi_riza_at: rizaAccepted ? new Date().toISOString() : null,
+      } }
     })
 
     if (signUpError) {
@@ -123,25 +124,30 @@ export default function Register() {
               </div>
             </div>
 
-            {/* KVKK Onay Kutusu */}
-            <div className="flex items-start gap-2.5 pt-1">
+            {/* KVKK Aydınlatma bildirimi (onay gerektirmez) */}
+            <p className="text-xs text-gray-600 leading-snug pt-1">
+              Kişisel verileriniz{' '}
+              <button
+                type="button"
+                onClick={(e) => { e.preventDefault(); setKvkkModalOpen(true) }}
+                className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
+              >
+                KVKK Aydınlatma Metni
+              </button>
+              {' '}kapsamında işlenir.
+            </p>
+
+            {/* Yurt dışı aktarım için açık rıza (isteğe bağlı, ayrı kutu) */}
+            <div className="flex items-start gap-2.5">
               <input
-                id="kvkk-check"
+                id="riza-check"
                 type="checkbox"
-                checked={kvkkAccepted}
-                onChange={e => setKvkkAccepted(e.target.checked)}
+                checked={rizaAccepted}
+                onChange={e => setRizaAccepted(e.target.checked)}
                 className="w-4 h-4 mt-0.5 rounded text-blue-600 border-gray-300 focus:ring-blue-500 cursor-pointer accent-blue-600 flex-shrink-0"
               />
-              <label htmlFor="kvkk-check" className="text-xs text-gray-600 leading-snug cursor-pointer select-none">
-                6698 sayılı Kanun kapsamındaki{' '}
-                <button
-                  type="button"
-                  onClick={(e) => { e.preventDefault(); setKvkkModalOpen(true) }}
-                  className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
-                >
-                  KVKK Aydınlatma Metni
-                </button>
-                'ni okudum, anladım ve kişisel verilerimin belirtilen amaçlarla işlenmesini kabul ediyorum.
+              <label htmlFor="riza-check" className="text-xs text-gray-600 leading-snug cursor-pointer select-none">
+                (İsteğe bağlı) Ad-soyad, e-posta, telefon ve sipariş bilgilerimin, ESF Yapı'nın hizmet aldığı Supabase Inc. ve Vercel Inc.'in yurt dışındaki sunucularına aktarılmasına açık rıza veriyorum. Rızamı esfyapi@hotmail.com adresine yazarak geri alabilirim.
               </label>
             </div>
 
