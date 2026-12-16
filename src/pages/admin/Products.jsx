@@ -6,6 +6,7 @@ import {
   ChevronDown, Check, Copy, ArrowUpDown, AlertCircle, PackagePlus, Layers,
   Tag, Percent
 } from 'lucide-react'
+import { matchesSearch } from '../../lib/search'
 
 const emptyForm = { name: '', price: '', stock: '', base_label: '', description: '', category: '', image_url: '' }
 const emptyVariant = { label: '', price: '', stock: '' }
@@ -527,8 +528,7 @@ export default function Products() {
 
   const filtered = products
     .filter(p => {
-      const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
-        (p.description || '').toLowerCase().includes(search.toLowerCase())
+      const matchSearch = matchesSearch(search, p.name, p.description)
       const matchCat = activeCat === 'Tümü' || p.category === activeCat
       const matchCritical = !showCriticalOnly || p.stock <= 5
       return matchSearch && matchCat && matchCritical

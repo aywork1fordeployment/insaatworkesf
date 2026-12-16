@@ -11,6 +11,7 @@ import {
   ShoppingCart, Search, Package, Shield, Truck,
   ChevronRight, ChevronLeft, Zap, ArrowRight, Tag, Flame, BadgeCheck
 } from 'lucide-react'
+import { matchesSearch } from '../lib/search'
 
 // ─── İndirim Slide ────────────────────────────────────────────────────────────
 function DiscountSlide({ slide, product, discount, onScroll }) {
@@ -609,12 +610,7 @@ export default function Home() {
   const scrollToProducts = () => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
 
   const filtered = products.filter(p => {
-    const normalize = (str) =>
-  str?.toLowerCase()
-    .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
-    .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
-
-const matchSearch = normalize(p.name)?.includes(normalize(search))
+    const matchSearch = matchesSearch(search, p.name)
     const matchCat = !category || p.category === category
     return matchSearch && matchCat
   })
