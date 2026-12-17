@@ -105,10 +105,10 @@ export default function KvkkModal({ isOpen, onClose, defaultTab = 'kvkk' }) {
                   ESF Yapı olarak kişisel verilerinizi reklam, pazarlama, veri ticareti gibi amaçlarla <strong>üçüncü şahıslara veya kurumlara kesinlikle satmaz ve devretmeyiz.</strong> Verileriniz yalnızca yasal bir zorunluluk bulunması durumunda yetkili kamu kurum ve kuruluşları (mahkemeler, kolluk kuvvetleri, vergi daireleri) ile yasal mevzuat sınırları dahilinde paylaşılabilir.
                 </p>
                 <p className="text-xs text-slate-600 leading-normal mt-1.5">
-                  Web sitemizin çalışabilmesi için verileriniz, hizmet aldığımız barındırma ve veritabanı sağlayıcılarının (Supabase Inc. ve Vercel Inc.) yurt dışındaki sunucularında saklanır. Bu aktarım KVKK m. 9 kapsamında gerçekleştirilir.
+                  Web sitemizin teknik olarak sunulabilmesi amacıyla verileriniz, bulut altyapı ve veritabanı hizmeti aldığımız teknik veri işleyenlerin (Supabase Inc., Vercel Inc. ve görsel CDN için Cloudinary Ltd.) güvenli sunucularında KVKK m. 9 ve m. 12 veri güvenliği tedbirleri çerçevesinde barındırılmaktadır.
                 </p>
                 <p className="text-xs text-slate-600 leading-normal mt-1.5">
-                  <strong>Saklama süresi:</strong> Üyelik verileriniz hesabınız açık kaldığı sürece saklanır; hesabınız kapatıldığında en geç 6 ay içinde silinir. Fatura ve sipariş kayıtları yasal yükümlülükler gereği 10 yıl saklanır.
+                  <strong>Saklama süresi ve imha:</strong> Üyelik verileriniz hesabınız açık kaldığı sürece saklanır. Profil sayfanızdaki <strong>"Verilerim & KVKK"</strong> sekmesinden dilediğiniz an verilerinizi JSON olarak indirebilir veya <strong>"Hesabımı Sil"</strong> butonuyla hesabınızı anında kapatıp kimlik/iletişim verilerinizi sildirebilirsiniz. Muhasebe ve sipariş kayıtları Vergi Usul Kanunu ile Türk Ticaret Kanunu gereği 10 yıl süreyle kimlikten arındırılarak saklanır.
                 </p>
               </div>
 

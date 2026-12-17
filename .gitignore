@@ -25,3 +25,9 @@ dist-ssr
 *.sw?
 *.rar
 *.zip
+
+# Local KVKK reference & scanner repos (do not push to production repo)
+kvkk-gdpr-scanner-main/
+vibecoding-kvkk-gdpr-main/
+KVKK_DENETIM_VE_AKTARIM_RAPORU.md
+YAZILIM_TESLIM_VE_SORUMLULUK_TUTANAGI.md

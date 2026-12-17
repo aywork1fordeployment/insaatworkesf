@@ -68,9 +68,22 @@ const date = new Date(order.created_at).toLocaleString('tr-TR')
 <html lang="tr"><head><meta charset="UTF-8">
 <title>Sipariş #${order.id} — ESF Yapı</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800&family=DM+Mono:wght@400;500&display=swap');
+  @font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300 800;
+    src: url('${window.location.origin}/fonts/outfit-latin-ext.woff2') format('woff2'),
+         url('${window.location.origin}/fonts/outfit-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Syne';
+    font-style: normal;
+    font-weight: 600 800;
+    src: url('${window.location.origin}/fonts/syne-latin-ext.woff2') format('woff2'),
+         url('${window.location.origin}/fonts/syne-latin.woff2') format('woff2');
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Source Sans 3', 'Helvetica Neue', sans-serif; background: #fff; color: #111827; font-size: 13px; }
+  body { font-family: 'Outfit', 'Segoe UI', 'Helvetica Neue', sans-serif; background: #fff; color: #111827; font-size: 13px; }
   .page { max-width: 680px; margin: 0 auto; padding: 40px 40px 60px; }
 
   /* HEADER */

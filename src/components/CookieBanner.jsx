@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { Cookie, X } from 'lucide-react'
 
 export default function CookieBanner({ onOpenPolicy }) {
@@ -7,14 +8,13 @@ export default function CookieBanner({ onOpenPolicy }) {
   useEffect(() => {
     const consent = localStorage.getItem('esf_cookie_consent')
     if (!consent) {
-      // 1 saniye sonra hafifçe belirsin
-      const timer = setTimeout(() => setShow(true), 800)
+      const timer = setTimeout(() => setShow(true), 600)
       return () => clearTimeout(timer)
     }
   }, [])
 
-  const handleAccept = () => {
-    localStorage.setItem('esf_cookie_consent', 'accepted')
+  const handleEssentialOnly = () => {
+    localStorage.setItem('esf_cookie_consent', 'essential_only')
     setShow(false)
   }
 
@@ -30,37 +30,43 @@ export default function CookieBanner({ onOpenPolicy }) {
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-bold text-xs sm:text-sm text-white mb-1">
-            Çerez ve Gizlilik Bildirimi
+            Zorunlu Çerez ve KVKK Bilgilendirmesi
           </p>
           <p className="text-slate-300 text-xs leading-relaxed mb-3">
-            Sitemizde sepetinizi hatırlamak ve temel hizmetleri sunabilmek için zorunlu teknik çerezler kullanılmaktadır. 
-            Detaylı bilgi için{' '}
+            Sitemizde reklam, analitik veya üçüncü taraf takip çerezi <strong>kullanılmamaktadır</strong>; yalnızca sepet ve güvenli oturum için zorunlu teknik depolama kullanılır. Detaylar için{' '}
+            <Link
+              to="/kvkk"
+              className="text-blue-400 hover:text-blue-300 underline font-semibold transition"
+            >
+              Aydınlatma Metni
+            </Link>{' '}
+            ve{' '}
             <button
               type="button"
               onClick={onOpenPolicy}
               className="text-blue-400 hover:text-blue-300 underline font-semibold transition"
             >
-              Gizlilik & KVKK Politikamızı
-            </button>{' '}
-            inceleyebilirsiniz.
+              Çerez Politikası
+            </button>
+            'nı inceleyebilirsiniz.
           </p>
           <div className="flex items-center gap-2">
             <button
-              onClick={handleAccept}
-              className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-lg shadow-blue-900/50"
+              onClick={handleEssentialOnly}
+              className="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-lg shadow-blue-900/50"
             >
-              Anladım ve Kabul Ediyorum
+              Anladım (Yalnızca Zorunlu)
             </button>
             <button
-              onClick={handleAccept}
-              className="text-slate-400 hover:text-white text-xs font-medium px-2.5 py-2 rounded-xl transition"
+              onClick={handleEssentialOnly}
+              className="flex-1 bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl transition"
             >
               Kapat
             </button>
           </div>
         </div>
         <button
-          onClick={handleAccept}
+          onClick={handleEssentialOnly}
           className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition flex-shrink-0"
           aria-label="Kapat"
         >

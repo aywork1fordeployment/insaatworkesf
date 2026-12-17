@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { writeAuditLog } from '../../lib/log'
 import { useNavigate, Link } from 'react-router-dom'
 import { Eye, EyeOff, UserPlus, ShieldCheck } from 'lucide-react'
 import KvkkModal from '../../components/KvkkModal'
+
+const KVKK_NOTICE_VERSION = '2026.12-v2'
 
 export default function Register() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [showPass, setShowPass] = useState(false)
-  const [rizaAccepted, setRizaAccepted] = useState(false)
-  const [aydinlatmaOkundu, setAydinlatmaOkundu] = useState(false)
   const [kvkkModalOpen, setKvkkModalOpen] = useState(false)
+  const [kvkkModalTab, setKvkkModalTab] = useState('kvkk')
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', password: '' })
 
   const handlePhone = (val) => {
@@ -20,33 +22,45 @@ export default function Register() {
     setForm(f => ({ ...f, phone: digits.slice(0, 10) }))
   }
 
+  const openNotice = (tab) => {
+    setKvkkModalTab(tab)
+    setKvkkModalOpen(true)
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError(null)
+
+    if (!form.fullName.trim()) {
+      setError('Lütfen adınızı ve soyadınızı girin.')
+      return
+    }
 
     if (form.phone.length !== 10) {
       setError('Geçerli bir telefon numarası girin. (10 hane)')
       return
     }
 
-    if (!aydinlatmaOkundu) {
-      setError('Devam etmek için KVKK Aydınlatma Metni\'ni okuduğunuzu işaretleyin.')
+    if (form.password.length < 6) {
+      setError('Şifreniz en az 6 karakter olmalıdır.')
       return
     }
 
     setLoading(true)
     const fullPhone = '+90' + form.phone
+    const noticeTimestamp = new Date().toISOString()
 
-    const { error: signUpError } = await supabase.auth.signUp({
+    const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
       email: form.email,
       password: form.password,
-      options: { data: {
-        full_name: form.fullName,
-        phone_number: fullPhone,
-        kvkk_aydinlatma_gosterildi_at: new Date().toISOString(),
-        yurtdisi_riza: rizaAccepted,
-        yurtdisi_riza_at: rizaAccepted ? new Date().toISOString() : null,
-      } }
+      options: {
+        data: {
+          full_name: form.fullName.trim(),
+          phone_number: fullPhone,
+          kvkk_notice_version: KVKK_NOTICE_VERSION,
+          kvkk_aydinlatma_gosterildi_at: noticeTimestamp,
+        },
+      },
     })
 
     if (signUpError) {
@@ -60,13 +74,21 @@ export default function Register() {
       password: form.password,
     })
 
+    await writeAuditLog('USER_REGISTERED_WITH_LAYERED_NOTICE', 'user', {
+      user_id: signUpData?.user?.id || null,
+      policy_version: KVKK_NOTICE_VERSION,
+      legal_basis: 'KVKK m.5/2-c (Sozlesmenin Ifasi) & m.5/2-c (Hukuki Yukumluluk)',
+      shown_at: noticeTimestamp,
+    })
+
     if (loginError) {
+      setLoading(false)
       navigate('/giris-yap')
       return
     }
 
-    navigate('/')
     setLoading(false)
+    navigate('/')
   }
 
   return (
@@ -91,26 +113,31 @@ export default function Register() {
             </div>
           )}
 
-          <div className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <input type="hidden" name="privacy_notice_version" value={KVKK_NOTICE_VERSION} />
+
             <div>
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Ad Soyad</label>
-              <input type="text" value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} required
+              <input type="text" name="full_name" value={form.fullName} onChange={e => setForm({...form, fullName: e.target.value})} required
+                autoComplete="name"
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
                 placeholder="Adınızı ve soyadınızı girin." />
             </div>
 
             <div>
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Email</label>
-              <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required
+              <input type="email" name="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required
+                autoComplete="email"
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                placeholder="ornek@gmail.com" />
+                placeholder="ornek@eposta.com" />
             </div>
 
             <div>
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Telefon</label>
               <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 transition">
                 <span className="bg-gray-50 border-r border-gray-200 px-3 py-3 text-sm font-semibold text-gray-500 select-none">+90</span>
-                <input type="tel" value={form.phone} onChange={e => handlePhone(e.target.value)}
+                <input type="tel" name="phone" value={form.phone} onChange={e => handlePhone(e.target.value)} required
+                  autoComplete="tel-national"
                   className="flex-1 px-3 py-3 text-sm focus:outline-none"
                   placeholder="5001234567" maxLength={10} />
               </div>
@@ -120,7 +147,8 @@ export default function Register() {
             <div>
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Şifre</label>
               <div className="relative">
-                <input type={showPass ? 'text' : 'password'} value={form.password} onChange={e => setForm({...form, password: e.target.value})} required
+                <input type={showPass ? 'text' : 'password'} name="password" value={form.password} onChange={e => setForm({...form, password: e.target.value})} required
+                  autoComplete="new-password"
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition pr-11"
                   placeholder="En az 6 karakter" minLength={6} />
                 <button type="button" onClick={() => setShowPass(!showPass)}
@@ -130,42 +158,31 @@ export default function Register() {
               </div>
             </div>
 
-            {/* KVKK Aydınlatma: okudum ve anladım (onay/kabul değil, bilgilendirme kaydı) */}
-            <div className="flex items-start gap-2.5 pt-1">
-              <input
-                id="aydinlatma-check"
-                type="checkbox"
-                checked={aydinlatmaOkundu}
-                onChange={e => setAydinlatmaOkundu(e.target.checked)}
-                className="w-4 h-4 mt-0.5 rounded text-blue-600 border-gray-300 focus:ring-blue-500 cursor-pointer accent-blue-600 flex-shrink-0"
-              />
-              <label htmlFor="aydinlatma-check" className="text-xs text-gray-600 leading-snug cursor-pointer select-none">
+            {/* KVKK m.10 Katmanlı Aydınlatma Beyanı (Hukuki Sebep: Sözleşmenin İfası m.5/2-c — Onay şartına bağlanmaz) */}
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-xs text-slate-600 leading-relaxed flex items-start gap-2.5">
+              <ShieldCheck size={16} className="text-blue-600 flex-shrink-0 mt-0.5" />
+              <div>
+                Kişisel verileriniz; üyelik hesabınızın oluşturulması ve sipariş taleplerinizin karşılanması amacıyla <strong>KVKK m. 5/2-c (Sözleşmenin Kurulması ve İfası)</strong> ve <strong>m. 5/2-ç (Hukuki Yükümlülük)</strong> sebeplerine dayanılarak işlenmektedir. Detaylı bilgi ve KVKK m. 11 kapsamındaki haklarınız için{' '}
                 <button
                   type="button"
-                  onClick={(e) => { e.preventDefault(); setKvkkModalOpen(true) }}
+                  onClick={() => openNotice('kvkk')}
                   className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
                 >
                   KVKK Aydınlatma Metni
+                </button>{' '}
+                ve{' '}
+                <button
+                  type="button"
+                  onClick={() => openNotice('gizlilik')}
+                  className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
+                >
+                  Gizlilik Politikası
                 </button>
-                'ni okudum ve anladım.
-              </label>
+                'nı inceleyebilirsiniz.
+              </div>
             </div>
 
-            {/* Yurt dışı aktarım için açık rıza (isteğe bağlı, ayrı kutu) */}
-            <div className="flex items-start gap-2.5">
-              <input
-                id="riza-check"
-                type="checkbox"
-                checked={rizaAccepted}
-                onChange={e => setRizaAccepted(e.target.checked)}
-                className="w-4 h-4 mt-0.5 rounded text-blue-600 border-gray-300 focus:ring-blue-500 cursor-pointer accent-blue-600 flex-shrink-0"
-              />
-              <label htmlFor="riza-check" className="text-xs text-gray-600 leading-snug cursor-pointer select-none">
-                (İsteğe bağlı) Ad-soyad, e-posta, telefon ve sipariş bilgilerimin, ESF Yapı'nın hizmet aldığı Supabase Inc. ve Vercel Inc.'in yurt dışındaki sunucularına aktarılmasına açık rıza veriyorum. Rızamı esfyapi@hotmail.com adresine yazarak geri alabilirim.
-              </label>
-            </div>
-
-            <button onClick={handleSubmit} disabled={loading}
+            <button type="submit" disabled={loading}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold text-sm transition disabled:opacity-50 flex items-center justify-center gap-2 mt-1">
               {loading ? (
                 <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -173,12 +190,12 @@ export default function Register() {
                 <><UserPlus size={16} /> Kayıt Ol</>
               )}
             </button>
-          </div>
+          </form>
 
           <KvkkModal
             isOpen={kvkkModalOpen}
             onClose={() => setKvkkModalOpen(false)}
-            defaultTab="kvkk"
+            defaultTab={kvkkModalTab}
           />
 
           <div className="mt-6 pt-5 border-t border-gray-100 text-center">

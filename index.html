@@ -68,21 +68,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-
-    <!-- Google Analytics — KVKK ve Gizlilik Uyumlu (IP Anonimleştirme Etkin) -->
-    <script>
-      window.addEventListener('load', function () {
-        var consent = localStorage.getItem('esf_cookie_consent');
-        if (consent === 'declined') return;
-        var s = document.createElement('script');
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LDP83DE5F2';
-        s.async = true;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-LDP83DE5F2', { anonymize_ip: true, send_page_view: true });
-      });
-    </script>
   </body>
 </html>

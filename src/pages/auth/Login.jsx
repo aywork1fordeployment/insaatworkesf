@@ -46,13 +46,13 @@ export default function Login() {
     }
 
     const { data: profile } = await supabase
-      .from('profiles').select('role, is_blocked').eq('id', authData.user.id).maybeSingle()
+      .from('profiles').select('role, is_blocked, full_name, phone_number').eq('id', authData.user.id).maybeSingle()
 
-   if (profile?.is_blocked) {
+    if (profile?.is_blocked) {
       await supabase.auth.signOut()
       localStorage.setItem('esf-blocked', '1')
       useAuthStore.setState({ signingIn: false, blocked: true })
-      setError('Hesabınız engellenmiştir. Daha fazla bilgi için mağazayla iletişime geçin.')
+      setError('Hesabınız kapatılmış veya engellenmiştir. Daha fazla bilgi için mağazayla iletişime geçin.')
       setLoading(false)
       return
     }
@@ -89,17 +89,19 @@ export default function Login() {
             </div>
           )}
 
-          <div className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Email</label>
-              <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required
+              <input type="email" name="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required
+                autoComplete="email"
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                placeholder="ornek@gmail.com" />
+                placeholder="ornek@eposta.com" />
             </div>
             <div>
               <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5 block">Şifre</label>
               <div className="relative">
-                <input type={showPass ? 'text' : 'password'} value={form.password} onChange={e => setForm({...form, password: e.target.value})} required
+                <input type={showPass ? 'text' : 'password'} name="password" value={form.password} onChange={e => setForm({...form, password: e.target.value})} required
+                  autoComplete="current-password"
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition pr-11"
                   placeholder="••••••••" />
                 <button type="button" onClick={() => setShowPass(!showPass)}
@@ -109,7 +111,7 @@ export default function Login() {
               </div>
             </div>
 
-            <button onClick={handleSubmit} disabled={loading}
+            <button type="submit" disabled={loading}
               aria-label="Giriş yap"
               className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold text-sm transition disabled:opacity-50 flex items-center justify-center gap-2 mt-1">
               {loading
@@ -117,9 +119,15 @@ export default function Login() {
                 : <><LogIn size={16} /> Giriş Yap</>
               }
             </button>
-          </div>
 
-          <div className="mt-6 pt-5 border-t border-gray-100 text-center">
+            <p className="text-[11px] text-gray-400 text-center pt-1">
+              Oturum güvenliği kapsamında işlenen veriler için{' '}
+              <Link to="/kvkk" className="text-blue-600 hover:underline font-medium">KVKK Aydınlatma Metni</Link>
+              'ni inceleyebilirsiniz.
+            </p>
+          </form>
+
+          <div className="mt-5 pt-5 border-t border-gray-100 text-center">
             <p className="text-sm text-gray-500">
               Hesabın yok mu?{' '}
               <Link to="/kayit-ol" className="text-blue-600 font-semibold hover:underline">Kayıt Ol</Link>
