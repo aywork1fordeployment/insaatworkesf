@@ -159,30 +159,25 @@ export default function Profile() {
         .in('status', ['pending', 'processing'])
 
       if (activeOrders && activeOrders.length > 0) {
-        showMsg('error', 'Bekleyen veya hazırlanan aktif siparişiniz varken hesap silinemez. Önce siparişlerim sayfasından iptal edin.')
+        showMsg('error', 'Bekleyen veya hazırlanan aktif siparişiniz varken hesap silinemez. Önce siparişlerim sayfasından iptal edin ya da siparişin tamamlanmasını bekleyin.')
         setDeleting(false)
         setDeleteModalOpen(false)
         return
       }
 
-      // 3. Denetim kaydı oluştur (KVKK m.13 / Kişisel Verilerin Silinmesi Yön. m.7)
-      await writeAuditLog('DSAR_ERASURE_COMPLETED', 'user', {
-        user_id: user.id,
-        retention_basis: 'VUK/TTK 10 yil muhasebe saklama istisnasi haric tum profil verileri imha edildi',
-      })
-
-      // 4. Önce self-service RPC (delete_my_account) dene; henüz tanımlı değilse PII alanlarını anonimleştir
+      // 3. Hesabı sunucuda sil (delete_my_account). Başarısız olursa kullanıcıya
+      //    "silindi" denmez: yarım silme hem KVKK hem App Store açısından yanıltıcı olur.
       const { error: rpcError } = await supabase.rpc('delete_my_account')
       if (rpcError) {
-        await supabase
-          .from('profiles')
-          .update({
-            full_name: 'ANONIM_KULLANICI',
-            phone_number: null,
-            is_blocked: true,
-          })
-          .eq('id', user.id)
+        await writeAuditLog('DSAR_ERASURE_FAILED', 'user', { user_id: user.id })
+        showMsg('error', rpcError.message?.includes('Aktif sipari')
+          ? rpcError.message
+          : 'Hesabınız şu an silinemedi. Lütfen daha sonra tekrar deneyin veya esfyapi@hotmail.com adresine yazın.')
+        setDeleting(false)
+        return
       }
+
+      // 4. Silme kaydını (kimliksiz) delete_my_account fonksiyonu kendisi yazar.
 
       clearCart()
       localStorage.removeItem('esf-cart')

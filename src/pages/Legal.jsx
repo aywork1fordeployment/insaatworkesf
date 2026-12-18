@@ -120,7 +120,7 @@ export default function Legal() {
                   Verileriniz yalnızca kanunen yetkili kamu kurum ve kuruluşları (adli makamlar, emniyet, vergi daireleri) tarafından usulüne uygun talep edilmesi halinde yasal sınırlar çerçevesinde paylaşılabilir.
                 </p>
                 <p>
-                  Web sitemizin teknik olarak sunulabilmesi amacıyla verileriniz, bulut altyapı ve veritabanı hizmeti aldığımız teknik veri işleyenlerin (Supabase Inc., Vercel Inc. ve görsel CDN için Cloudinary Ltd.) güvenli sunucularında KVKK m. 9 ve m. 12 veri güvenliği tedbirleri çerçevesinde barındırılmaktadır.
+                  Web sitemizin teknik olarak sunulabilmesi amacıyla verileriniz, bulut altyapı ve veritabanı hizmeti aldığımız teknik veri işleyenlerin (Supabase Inc., Vercel Inc. ve görsel CDN için Cloudinary Ltd.) sunucularında barındırılmaktadır. Bu sağlayıcıların sunucuları yurt dışında (Avrupa Birliği ve/veya ABD) bulunduğundan verileriniz KVKK m. 9 kapsamında yurt dışına aktarılmakta, m. 12 kapsamındaki teknik ve idari güvenlik tedbirleri uygulanmaktadır.
                 </p>
                 <p>
                   <strong>Saklama süresi ve imha:</strong> Üyelik verileriniz hesabınız açık kaldığı sürece saklanır. Hesabınıza giriş yaptıktan sonra <strong>Profilim → Verilerim & KVKK</strong> sekmesi üzerinden tek tıkla kişisel verilerinizi (JSON) indirebilir veya <strong>Hesabımı Sil</strong> butonuyla hesabınızı anında kapatıp kimlik/iletişim verilerinizi sildirebilirsiniz. Fatura ve sipariş kayıtları Vergi Usul Kanunu ve Türk Ticaret Kanunu gereği 10 yıl süreyle saklanır.

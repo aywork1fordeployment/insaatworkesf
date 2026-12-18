@@ -77,7 +77,7 @@ export default function Register() {
     await writeAuditLog('USER_REGISTERED_WITH_LAYERED_NOTICE', 'user', {
       user_id: signUpData?.user?.id || null,
       policy_version: KVKK_NOTICE_VERSION,
-      legal_basis: 'KVKK m.5/2-c (Sozlesmenin Ifasi) & m.5/2-c (Hukuki Yukumluluk)',
+      legal_basis: 'KVKK m.5/2-c (Sozlesmenin Ifasi) & m.5/2-ç (Hukuki Yukumluluk)',
       shown_at: noticeTimestamp,
     })
 
