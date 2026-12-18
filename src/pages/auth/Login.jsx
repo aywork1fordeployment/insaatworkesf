@@ -7,6 +7,9 @@ import useAuthStore from '../../store/authStore'
 export default function Login() {
   const navigate = useNavigate()
   const { blocked } = useAuthStore()
+  // Giriş sırasında GuestRoute bu sayfayı yükleme ekranıyla değiştirip yeniden oluşturuyor;
+  // hata mesajı bileşen içinde kaybolmasın diye store'da tutulur.
+  const loginError = useAuthStore(s => s.loginError)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [showPass, setShowPass] = useState(false)
@@ -31,7 +34,7 @@ export default function Login() {
     setLoading(true)
     setError(null)
 
-    useAuthStore.setState({ signingIn: true, blocked: false })
+    useAuthStore.setState({ signingIn: true, blocked: false, loginError: null })
 
     const { data: authData, error: loginError } = await supabase.auth.signInWithPassword({
       email: form.email,
@@ -39,8 +42,8 @@ export default function Login() {
     })
 
     if (loginError) {
-      useAuthStore.setState({ signingIn: false })
-      setError('Email veya şifre hatalı.')
+      // Hesabın var olup olmadığı söylenmez (hesap tahmini saldırılarına karşı).
+      useAuthStore.setState({ signingIn: false, loginError: 'E-posta veya şifre hatalı.' })
       setLoading(false)
       return
     }
@@ -83,9 +86,9 @@ export default function Login() {
         </div>
 
         <div className="bg-white rounded-3xl shadow-2xl p-8">
-          {error && (
+          {(error || loginError) && (
             <div className="bg-red-50 border border-red-100 text-red-600 text-sm px-4 py-3 rounded-xl mb-5 flex items-center gap-2">
-              <span className="text-red-400">⚠</span> {error}
+              <span className="text-red-400">⚠</span> {error || loginError}
             </div>
           )}
 
