@@ -15,6 +15,7 @@ export default function Register() {
   const [kvkkModalOpen, setKvkkModalOpen] = useState(false)
   const [kvkkModalTab, setKvkkModalTab] = useState('kvkk')
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', password: '' })
+  const [noticeRead, setNoticeRead] = useState(false)
 
   const handlePhone = (val) => {
     // Sadece rakam al, +90 sonrasını
@@ -46,6 +47,11 @@ export default function Register() {
       return
     }
 
+    if (!noticeRead) {
+      setError('Devam etmek için Aydınlatma Metni\'ni okuduğunuzu işaretleyin.')
+      return
+    }
+
     setLoading(true)
     const fullPhone = '+90' + form.phone
     const noticeTimestamp = new Date().toISOString()
@@ -59,6 +65,7 @@ export default function Register() {
           phone_number: fullPhone,
           kvkk_notice_version: KVKK_NOTICE_VERSION,
           kvkk_aydinlatma_gosterildi_at: noticeTimestamp,
+          kvkk_aydinlatma_okundu: true,
         },
       },
     })
@@ -182,7 +189,29 @@ export default function Register() {
               </div>
             </div>
 
-            <button type="submit" disabled={loading}
+            {/* Aydınlatma bir onay değildir: kutu "okudum ve anladım" der, asla "kabul ediyorum" demez. */}
+            <label className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed cursor-pointer select-none px-1">
+              <input
+                type="checkbox"
+                name="kvkk_aydinlatma_okundu"
+                checked={noticeRead}
+                onChange={e => setNoticeRead(e.target.checked)}
+                required
+                className="mt-0.5 w-4 h-4 accent-blue-600 flex-shrink-0"
+              />
+              <span>
+                <button
+                  type="button"
+                  onClick={() => openNotice('kvkk')}
+                  className="text-blue-600 hover:text-blue-700 underline font-semibold inline"
+                >
+                  KVKK Aydınlatma Metni
+                </button>
+                'ni okudum ve anladım.
+              </span>
+            </label>
+
+            <button type="submit" disabled={loading || !noticeRead}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold text-sm transition disabled:opacity-50 flex items-center justify-center gap-2 mt-1">
               {loading ? (
                 <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
